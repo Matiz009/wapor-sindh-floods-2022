@@ -54,6 +54,7 @@
       <a class="btn" href="assets/Final_Assignment_Report_Sindh_2022_WaPOR.pdf">One-page report (PDF)</a>
       <a class="btn ghost" href="notebook.html">Executed notebook</a>
       <a class="btn ghost" href="6_Final_Assignment_WaPOR_PCP_Sindh2022.ipynb" download>Download .ipynb</a>
+      <a class="btn ghost" href="#validation">Validation vs IMERG &amp; gauge</a>
     </div>
   </div>
 </header>
@@ -128,8 +129,42 @@
     </div>
   </section>
 
+  <section id="validation">
+    <h2>Validation: WaPOR vs IMERG and the Padidan gauge</h2>
+    <div class="card">
+      <p style="margin-top:0">WaPOR v3 rainfall is derived from CHIRPS, so it was checked against an <b>independent</b> product, NASA GPM IMERG Final V07, and against the Padidan rain gauge, which recorded 1,187 mm on 1–25 August 2022.</p>
+      <table>
+        <tr><th>Test</th><th>Result</th></tr>
+        <tr><td>Monthly AOI mean 2022, WaPOR vs IMERG</td><td>r = 0.93, bias −29 %, RMSE 76 mm</td></tr>
+        <tr><td>Jul–Sep total (AOI mean)</td><td>WaPOR 664 mm vs IMERG 902 mm (−26 %)</td></tr>
+        <tr><td>July / August</td><td>July +10 % (342 vs 312 mm) · August −45 % (315 vs 574 mm)</td></tr>
+        <tr><td>Jul–Sep pixel by pixel (0.1°, n = 750)</td><td>r = 0.32, bias −26 %</td></tr>
+        <tr><td>Padidan gauge, 1–25 Aug (1,187 mm)</td><td>WaPOR 386 mm (33 %) · IMERG 666 mm (56 %)</td></tr>
+      </table>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <figure>
+        <img src="validation/fig_v1_monthly_padidan.png" alt="Bar charts: monthly AOI-mean rainfall 2022 for WaPOR and IMERG, and Padidan 1–25 August totals for the gauge, WaPOR and IMERG">
+        <figcaption>Monthly AOI-mean rainfall in 2022 (left) and the Padidan gauge against the satellite pixel that contains it (right).</figcaption>
+      </figure>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <figure>
+        <img src="validation/fig_v2_spatial.png" alt="Three maps: Jul–Sep 2022 rainfall from WaPOR and IMERG on a 0.1 degree grid, and WaPOR minus IMERG in percent">
+        <figcaption>Jul–Sep 2022 totals on IMERG's 0.1° grid (WaPOR averaged 2×2), and WaPOR's difference from IMERG. Red = WaPOR drier.</figcaption>
+      </figure>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <p style="margin-top:0"><b>What it means.</b> WaPOR gets the timing of the 2022 monsoon right but under-estimates the amount, mainly in August, the peak month. Its spatial pattern agrees only weakly with IMERG: IMERG puts the heaviest rain further west, around Larkana–Qambar Shahdadkot–Dadu, where WaPOR is 30–60 % lower. The 301 % anomaly above compares WaPOR with its own long-term mean, so a steady bias cancels; because the shortfall is concentrated in the extreme month, the anomaly is more likely understated than overstated. Where the anomaly peaks should be read with caution.</p>
+      <p style="margin-bottom:0;color:var(--muted)"><b>Limitations:</b> one region, one year, one gauge. IMERG is a reference, not the truth, and IMERG Final is itself adjusted to GPCC gauge data. The CHIRPS lineage check was skipped because the 2022 files were unavailable from both the Climate Hazards Center and NOAA's ERDDAP mirror. ·
+      <a href="validation/validate_wapor_rainfall.ipynb" download>Notebook</a> ·
+      <a href="validation/validation_run.html">Executed run</a> ·
+      <a href="validation/validation_summary.json">Summary (JSON)</a></p>
+    </div>
+  </section>
+
   <footer>
-    Mati ul Rehman · Geoversity final assignment · Data: FAO WaPOR v3 (CHIRPS-based precipitation) ·
+    Mati ul Rehman · Geoversity final assignment · Data: FAO WaPOR v3 (CHIRPS-based precipitation); NASA/JAXA GPM IMERG Final V07 ·
     <a href="https://github.com/Matiz009">github.com/Matiz009</a>
   </footer>
 </main>

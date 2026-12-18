@@ -1,0 +1,16 @@
+{
+  "run_date": "2026-12-18",
+  "aoi": "Lower Indus plain, Sindh (67.0-69.5 E, 25.5-28.5 N), year 2022",
+  "reference_products": ["NASA GPM IMERG Final V07 (GPM_3IMERGM, GPM_3IMERGDF)", "Padidan rain gauge (PMD), 1-25 Aug 2022"],
+  "wapor_vs_imerg_monthly": {"r": 0.933, "bias_pct": -29.1, "rmse_mm": 76.2},
+  "wapor_vs_chirps_monthly": null,
+  "monthly_mm": {
+    "wapor": [18.2, 0.0, 2.1, 3.8, 0.4, 8.0, 342.1, 315.2, 6.7, 0.2, 0.7, 0.2],
+    "imerg": [58.3, 1.3, 3.7, 1.4, 1.3, 10.9, 311.9, 574.3, 15.3, 0.2, 2.0, 2.6]
+  },
+  "jul_sep_mm": {"wapor": 663.9, "imerg": 901.5, "chirps": null},
+  "annual_mm": {"wapor": 697.4, "imerg": 983.0, "chirps": null},
+  "jul_sep_pixels": {"grid": "0.1 deg, 30 x 25", "n": 750, "r": 0.321, "bias_pct": -26.4},
+  "padidan_1_25_aug": {"gauge_mm": 1187.0, "wapor_mm": 386.4, "wapor_pct_of_gauge": 32.6, "imerg_mm": 665.9, "imerg_pct_of_gauge": 56.1},
+  "chirps_note": "Skipped: CHC returned HTTP 404 for the 2022 CHIRPS v2.0 files and NOAA ERDDAP's copy does not cover August 2022."
+}
